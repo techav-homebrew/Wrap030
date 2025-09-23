@@ -1,0 +1,47 @@
+$file = "AsmMandelbrotText"
+
+# assemble to S-Record
+#..\..\Utilities\vasm\vasmm68k_mot.exe -Fsrec -L AsmMandelbrotText.L68 -o AsmMandelbrotText.S68 -m68030 -m68882 -s28 -exec=start AsmMandelbrotText.x68
+..\..\Utilities\vasm\vasmm68k_mot.exe -Fsrec -L "$($file).L68" -o "$($file).S68" -m68030 -m68882 -s28 -exec=start "$($file).X68"
+
+# assemble to simple binary
+# ..\..\Utilities\vasm\vasmm68k_mot.exe -Fbin -L AsmMandelbrotText.L68 -o MNDLBRTT.BIN -m68030 -m68882 -exec=start AsmMandelbrotX.x68
+
+$filedat = Get-Content -Path "$($file).S68"
+
+$lineNum = 1000
+
+Write-Output "$($lineNum) REM AsmMandelbrotText" | Out-File "$($file).BAS"
+$lineNum += 10
+
+foreach ($line in $filedat)
+{
+    if( $line.StartsWith("S2")) 
+    {
+        $count = [System.Convert]::ToInt32($line.Substring(2,2),16)
+        $data = $line.Substring(10,(($count-4)*2))
+        # write-host $data
+        $pattern = "([0-9A-F][0-9A-F])"
+        $basicLine = ""
+        Select-String $pattern -input $data -AllMatches | foreach {$basicLine += "$" + $_.matches.Value}
+        $basicLine = $basicLine.Replace(" ",",$")
+        if ($basicLine.Length -gt 64)
+        {
+            # split up the line
+            $line1 = $basicLine.Substring(0,63)
+            $line2 = $basicLine.Substring(64,$basicLine.Length-64)
+            Write-Output  "$($lineNum) DATA $($line1)" | Out-File "$($file).BAS" -append
+            $lineNum += 10
+            Write-Output  "$($lineNum) DATA $($line2)" | Out-File "$($file).BAS" -append
+            $lineNum += 10
+        }
+        else
+        {
+            Write-Output  "$($lineNum) DATA $($basicLine)" | Out-File "$($file).BAS" -append
+            $lineNum += 10
+        }
+    }
+}
+
+# add termination marker to end of data
+Write-Output "$($lineNum) DATA -1" | Out-File "$($file).BAS" -append
