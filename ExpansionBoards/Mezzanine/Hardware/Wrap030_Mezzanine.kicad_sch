@@ -9618,6 +9618,12 @@
 		(uuid "16efdd45-faae-4fea-9102-c053b849aaf9")
 	)
 	(junction
+		(at 261.62 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1a0a2bce-b196-46e1-96e1-e4711c0ae0c0")
+	)
+	(junction
 		(at 198.12 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9862,6 +9868,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a56af870-87c9-4eb6-9b6d-215b0cf9949b")
+	)
+	(junction
+		(at 261.62 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a5855ea6-bab1-4d0b-98d9-508632fdaf2d")
 	)
 	(junction
 		(at 73.66 27.94)
@@ -10717,6 +10729,16 @@
 	)
 	(wire
 		(pts
+			(xy 279.4 29.21) (xy 279.4 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "277e6cfb-e480-4e26-bfe2-8c4879bc8e8e")
+	)
+	(wire
+		(pts
 			(xy 152.4 30.48) (xy 160.02 30.48)
 		)
 		(stroke
@@ -10924,6 +10946,16 @@
 			(type solid)
 		)
 		(uuid "399150ec-ce49-44e8-a16b-b81d253d22ea")
+	)
+	(wire
+		(pts
+			(xy 279.4 27.94) (xy 261.62 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ac34f01-2291-4645-b800-51d81fbc9502")
 	)
 	(wire
 		(pts
@@ -12014,6 +12046,16 @@
 			(type solid)
 		)
 		(uuid "73072646-c088-45ee-afe2-a7170a9b570d")
+	)
+	(wire
+		(pts
+			(xy 279.4 49.53) (xy 279.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "737b47cf-f614-4a25-89f6-7ab198542768")
 	)
 	(wire
 		(pts
@@ -13894,6 +13936,16 @@
 			(type solid)
 		)
 		(uuid "e0395485-6b18-4660-a95d-fefdfdb99cae")
+	)
+	(wire
+		(pts
+			(xy 279.4 50.8) (xy 261.62 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e07f6451-fb42-4269-bb23-91ad5da69acc")
 	)
 	(wire
 		(pts
@@ -18917,6 +18969,118 @@
 				(path "/6692ebdd-581c-41e6-9130-4f80095d6996"
 					(reference "IC3")
 					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Wrap030_Mezzanine-eagle-import:74137N")
+		(at 279.4 39.37 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5ee2c77f-30d5-4005-bad1-a9a7947c7c79")
+		(property "Reference" "IDE-SEL0"
+			(at 282.2247 37.4412 0)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74137N"
+			(at 282.2247 40.5656 0)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Wrap030_Mezzanine:DIL16"
+			(at 279.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 279.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "14"
+			(uuid "a34fbaac-9a11-43b1-9d2b-510d533dadd2")
+		)
+		(pin "12"
+			(uuid "191dc7c9-779e-4ba0-9da6-e9132154466d")
+		)
+		(pin "9"
+			(uuid "7a194da6-8957-4f4e-8d9e-db9a3968e29d")
+		)
+		(pin "16"
+			(uuid "06b7208c-352c-45bc-a36f-1b849e912132")
+		)
+		(pin "2"
+			(uuid "efc3e59b-ceb1-4517-9453-2cce459e8d85")
+		)
+		(pin "1"
+			(uuid "58a35592-3b06-454a-85e6-cd5e00daee00")
+		)
+		(pin "3"
+			(uuid "b18530b5-bbeb-46be-98d7-27068a873c55")
+		)
+		(pin "4"
+			(uuid "364f624f-3fa4-4ff6-baa3-fa38b62ece47")
+		)
+		(pin "6"
+			(uuid "0afc80f8-659f-40c0-8de4-78d09db8517a")
+		)
+		(pin "5"
+			(uuid "c2fe1978-82c1-4b9a-9f8c-02db0c52d7a7")
+		)
+		(pin "15"
+			(uuid "1f34c9d3-b684-41a8-975b-9bbd57722e70")
+		)
+		(pin "13"
+			(uuid "f6e98c58-20f7-4c9b-8bad-9eab24c7d99b")
+		)
+		(pin "11"
+			(uuid "6df95f7b-3916-42db-ae78-59f06a654abd")
+		)
+		(pin "10"
+			(uuid "523d32fc-b472-44ec-81a8-765af34ccd73")
+		)
+		(pin "7"
+			(uuid "1c727cd1-0bec-4863-a06a-254c2ee50d6a")
+		)
+		(pin "8"
+			(uuid "ab8d2d60-ccc7-4c99-9036-e79da4c9da78")
+		)
+		(instances
+			(project ""
+				(path "/6692ebdd-581c-41e6-9130-4f80095d6996"
+					(reference "IDE-SEL0")
+					(unit 2)
 				)
 			)
 		)
