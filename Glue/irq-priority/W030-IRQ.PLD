@@ -1,0 +1,40 @@
+Name     W030-IRQ ;
+PartNo   00 ;
+Date     8/9/2026 ;
+Revision 01 ;
+Designer Engineer ;
+Company  techav ;
+Assembly None ;
+Location  ;
+Device   g22V10 ;
+
+/* *************** INPUT PINS *********************/
+PIN   1 = CLK                     ; /*                                 */ 
+PIN [2..9] = [COM0..7]            ; /*                                 */ 
+PIN  10 = IDE                     ; /*                                 */ 
+PIN  11 = !TIMER                  ; /*                                 */ 
+PIN  13 = NMI                     ; /*                                 */ 
+PIN  14 = !ACIA                   ; /*                                 */  
+
+/* *************** OUTPUT PINS *********************/
+PIN [23..21] = ![IPL0..2]         ; /*                                 */ 
+
+PINNODE 20 = ORCM;
+
+ORCM = COM7 # COM6 # COM5 # COM4 # COM3 # COM2 # COM1 # COM0;
+
+IPL2.d = NMI # TIMER # ORCM;
+IPL1.d = (!ORCM & IDE) # TIMER # NMI;
+IPL0.d = (!TIMER & ACIA) # (!TIMER & IDE) # (!TIMER & ORCM) # NMI;
+
+IPL2.ar = 'b'0;
+IPL1.ar = 'b'0;
+IPL0.ar = 'b'0;
+
+IPL2.sp = 'b'0;
+IPL1.sp = 'b'0;
+IPL0.sp = 'b'0;
+
+
+
+

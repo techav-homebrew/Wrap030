@@ -775,7 +775,7 @@
         "uuid": "185bc088-95d1-490b-8097-9ca8ea9afac6"
       }
     ],
-    "used_designators": "U17,#PWR197-208,R25,Q1",
+    "used_designators": "U17,#PWR197-208,J14,R25,Q1",
     "variants": []
   },
   "sheets": [
